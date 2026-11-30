@@ -1,8 +1,7 @@
 #include "projet.h"
 
-void choix_utilisateur(){
-
-    int choix, verif, i = 0;
+void choix_utilisateur(const Info tab[NB_ANNEES]){
+    int choix,verif,i = 0;
 
     printf("\n\n\n\n\n\n\n\n\n\n\n\nVeuillez choisir une année entre 2005 et 2024 pour récupérer ses statistiques\n");
     printf("Ou bien 0 pour quitter\n");
@@ -21,7 +20,7 @@ void choix_utilisateur(){
 
             if (choix >= 0 && choix <=19) { 
                 printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-                stat();
+                afficher_stats(choix,&tab[choix]);
                 return;
             } 
 
@@ -41,7 +40,5 @@ void choix_utilisateur(){
             i++; 
         }
         
-    }while((choix <0 || choix >19 ) || verif != 1);    
-
-
-
+    }while((choix <0 || choix >19 ) || verif != 1);  
+}
