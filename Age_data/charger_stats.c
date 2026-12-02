@@ -67,9 +67,7 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
             
             switch(genre)
             {
-                case 0: tab[j].n1++; break;
-                case 1: tab[j].n2++; break;
-                case 2: tab[j].n3++; break;
+                case 1: tab[j].n1++; break;
             }
 
             switch(age)
@@ -92,9 +90,29 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
             
             switch(genre)
             {
+                case 2: tab[j].n3++; break;
+            }
+
+            switch(age)
+            {
+                for(int i = 0; i<123; i++)      // une boucle for pour chaque age de 0 à 123
+                {
+                    case i: tab[j].ni++; break;
+                }
+            }
+            if(...) //autre
+        {
+            switch(type_utilisateur)
+            {
                 case 0: tab[j].n1++; break;
                 case 1: tab[j].n2++; break;
                 case 2: tab[j].n3++; break;
+                case 3: tab[j].n4++; break;
+            }
+            
+            switch(genre)
+            {
+                case 0: tab[j].n0++; break;
             }
 
             switch(age)
