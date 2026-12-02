@@ -55,10 +55,7 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
             fprintf(stderr, "Erreur : ligne %d, severity %d invalide.\n", numero, severity);
             exit(1);
         }
-        int j = annee - ANNEE_MIN;
-        if (id > tab[j].ntot) {
-            tab[j].ntot = id;
-        }
+
 
         // +1 selon le cas
         switch(severity){
