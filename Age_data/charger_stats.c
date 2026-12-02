@@ -3,10 +3,11 @@
 void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
     FILE *f = fopen(fichier, "r");
     char ligne[256];
+    int annee, type_utilisateur, genre, anneeNaissance;
     int choix1, choix2;
-    int homme_conducteur, homme_passager, homme_pieton, homme_autretype;
+    /*int homme_conducteur, homme_passager, homme_pieton, homme_autretype;
     int femme_conducteur, femme_passager, femme_pieton, femme_autretype;
-    int autregenre_conducteur, autregenre_passager, autregenre_pieton, autregenre_autretype;
+    int autregenre_conducteur, autregenre_passager, autregenre_pieton, autregenre_autretype;*/
     int verif;
     int numero = 1;               // numéro de la ligne lue 
 
@@ -22,6 +23,14 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
         tab[i].n2=0;
         tab[i].n3=0;
         tab[i].n4=0;
+        tab[i].n5=0;
+        tab[i].n6=0;
+        tab[i].n7=0;
+        tab[i].n8=0;
+        tab[i].n9=0;
+        tab[i].n10=0;
+        tab[i].n11=0;
+        tab[i].n12=0;
     }
 
     // vérif de l'en-tête 
@@ -36,11 +45,10 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
             continue;             // si ligne vide, refaire la boucle à la ligne d'après
         }
 
-        // On lit year, collision_id et severity 
+        // On lit year, user_type, gender, birth_year 
         // "%*[^;]" saute une colonne qu'on n'utilise pas 
-
-        verif = sscanf(ligne, "%d;%d;%*[^;];%*[^;];%*[^;];%d", &annee, &id, &severity); // on récup les infos de la ligne en sautant ceux qu'on veut pas 
-        if(verif != 3){      // verifie la précense des 3 informations qu'on a besoin
+        verif = sscanf(ligne, "%d;%*[^;];%*[^;];%*[^;];%d;%*[^;];%d;%d", &annee, &type_utilisateur, &genre, &anneeNaissance;); // on récup les infos de la ligne en sautant ceux qu'on veut pas 
+        if(verif != 4){      // verifie la précense des 4 informations qu'on a besoin
             fprintf(stderr, "Erreur : ligne %d invalide.\n", numero);
             exit(1);
         }
@@ -48,25 +56,13 @@ void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
             fprintf(stderr, "Erreur : ligne %d, année %d hors de %d-%d.\n",numero, annee, ANNEE_MIN, ANNEE_MAX);
             exit(1);
         }
-        if(id < 0 || id >= MAX_ID){ // si jamais le numéro d'identifiant dépasse notre constante (on a mit 1 million mais en soit on a jamais plus de environ 200 000)
-            fprintf(stderr, "Erreur : ligne %d, collision_id %d trop grand (max %d).\n",   numero, id, MAX_ID - 1);
+        if(type_utilisateur < 0 || type_utilisateur > 3){ // si jamais le numéro du type_utilisateur n'est pas 1 = conducteur ou 2 = passager ou 3 = pieton, il y a 0 aussi pour autre
+            fprintf(stderr, "Erreur : ligne %d, le type_utilisateur %d n'est pas 1 = conducteur ou 2 = passager ou 3 = pieton.\n",   numero, type_utilisateur);
             exit(1);
         }
-        if(severity < 0 || severity > 4){ // vérifie que la severity soit bien dans l'intervalle que l'on souhaite
-            fprintf(stderr, "Erreur : ligne %d, severity %d invalide.\n", numero, severity);
+        if(genre < 0 || genre > 2){ // vérifie que le genre soit bien dans l'intervalle que l'on souhaite
+            fprintf(stderr, "Erreur : ligne %d, le genre %d invalide.\n", numero, genre);
             exit(1);
-        }
-        int j = annee - ANNEE_MIN;
-        if (id > tab[j].ntot) {
-            tab[j].ntot = id;
-        }
-
-        // +1 selon le cas
-        switch(severity){
-            case 1: tab[j].n1++; break;
-            case 2: tab[j].n2++; break;
-            case 3: tab[j].n3++; break;
-            case 4: tab[j].n4++; break;
         }
     }
 
