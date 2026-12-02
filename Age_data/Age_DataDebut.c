@@ -6,16 +6,6 @@ typedef struct chainonAge {
     int age;
     int total_count;
 
-    // Types d'usagers  
-    int conducteur_count;     
-    int passager_count;  
-    int pieton_count; 
-
-    // Genres 
-    int homme_count;       
-    int femme_count;     
-    int autregenre_count;
-
     // Combinaisons utiles pour les filtres croises
     int homme_conducteur, homme_passager, homme_pieton, homme_autretype;
     int femme_conducteur, femme_passager, femme_pieton, femme_autretype;
@@ -35,15 +25,31 @@ typedef struct
     Choix ModeChoisi;
     int filtre_usagers; // 0 = tous, 1 = conducteur, 2 = passager, 3 = piéton 
     int filtre_genre;    // 0 = tous, 1 = homme, 2 = femme, 3 = autre 
-} FiltreConfig;
+} FiltreChoix;
 
-ChainonAge* CreationChainon(int age) {
+
+
+ChainonAge* CreationChainon(struct t) {
     ChainonAge *new = malloc(sizeof(ChainonAge));
-    if (nouv == NULL) {
+    if (new == NULL) {
         printf("Erreur d'allocation memoire pour CreationChainon");
         exit(ERROR_ALLOCATION);
     }
-    new->age = age;
+    new->age = t.age;
+    new->total_count = t.total_count;
+    new->homme_conducteur = t.homme_conducteur
+    new->homme_passager = t.homme_passager
+    new->homme_pieton = t.homme_pieton
+    new->homme_autretype = t.homme_autretype
+    new->femme_conducteur = t.femme_conducteur
+    new->femme_passager = t.femme_passager
+    new->femme_pieton = t.femme_pieton
+    new->femme_autretype = t.femme_autretype
+    new->autregenre_conducteur = t.autregenre_conducteur
+    new->autregenre_passager = t.autregenre_passager
+    new->autregenre_pieton = t.autregenre_pieton
+    new->autregenre_autretype = t.autregenre_autretype
     new->pnext = NULL;
     return new;
 }
+
