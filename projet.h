@@ -25,9 +25,22 @@ void afficher_stats(int annee, const Info *info);
 void afficher_ligne(const char *nom, int valeur, int total);
 
 typedef struct {
-int choix1;
-int choix2;
-int choix3;
+int n;  // choix age
+int age;  // age ou tranche d'age
+int n1;  // choix du genre (combinaison)
+int n2;  // choix du type (combinaison)
 }Parametre;
+
+typedef struct chainonAge {
+    int age;
+    int total_count;
+
+    // Combinaisons utiles pour les filtres croises
+    int homme_conducteur, homme_passager, homme_pieton, homme_autretype;
+    int femme_conducteur, femme_passager, femme_pieton, femme_autretype;
+    int autregenre_conducteur, autregenre_passager, autregenre_pieton, autregenre_autretype;
+
+    struct chainonAge *pnext;
+}ChainonAge;
 
 #endif
