@@ -24,4 +24,19 @@ void choix_utilisateur(const Info tab[NB_ANNEES]);
 void afficher_stats(int annee, const Info *info);
 void afficher_ligne(const char *nom, int valeur, int total);
 
+typedef struct Stat {
+    int age;
+     
+}
+
+typedef struct Chainon {
+    Stat *n;
+    struct Age *suivant;
+
+}Age;
+
+
+
+
+
 #endif
