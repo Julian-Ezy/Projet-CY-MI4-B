@@ -2,9 +2,6 @@
 
 #define LARGEUR_BARRE 40      /* longueur max d'une barre */
 
-static const char *nom_types[NB_TYPES]   = {"Autres", "Conducteurs", "Passagers", "Pietons"};
-static const char *nom_genres[NB_GENRES] = {"Autres", "Hommes", "Femmes"};
-
 /* Nombre de personnes d'un chaînon qui passent les filtres :
    t->n1 = genre (0 = tous, 1 = hommes, 2 = femmes)
    t->n2 = types (1 conducteurs + 2 passagers + 4 pietons, 0 = tous) */
@@ -28,6 +25,8 @@ static int compter(const Age *a, const Parametre *t){
 
 void afficher_ages(const Age *tete, const Parametre *t, int inconnus){
     const Age *a;
+    static const char *nom_types[NB_TYPES]   = {"Autres", "Conducteurs", "Passagers", "Pietons"};
+    static const char *nom_genres[NB_GENRES] = {"Autres", "Hommes", "Femmes"};
     int total = 0;      /* population filtrée, tous ages : base des pourcentages */
     int dans = 0;       /* personnes de l'age choisi (ou de tous les ages) */
     int max = 0;        /* plus grand effectif d'une ligne (échelle des barres) */
