@@ -1,7 +1,7 @@
 #include "projet.h"
 
 /* Demande les paramètres puis affiche la pyramide des âges correspondante */
-void choix_age(const Age *tete, int inconnus){
+void choix_age(const Age *tete, int noage){
     Parametre t;
 
     if(tete == NULL){
@@ -11,5 +11,5 @@ void choix_age(const Age *tete, int inconnus){
 
     t = parametre_menu();
     printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-    afficher_ages(tete, &t, inconnus);
+    afficher_ages(tete, &t, noage);
 }
