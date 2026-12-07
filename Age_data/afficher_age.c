@@ -5,7 +5,7 @@
 /* Nombre de personnes d'un chaînon qui passent les filtres :
    t->n1 = genre (0 = tous, 1 = hommes, 2 = femmes)
    t->n2 = types (1 conducteurs + 2 passagers + 4 pietons, 0 = tous) */
-static int compter(const Age *a, const Parametre *t){
+    int compter(const Age *a, const Parametre *t){
     int total = 0;
     int ty, ge;
     int type_ok, genre_ok;
