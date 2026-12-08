@@ -12,6 +12,8 @@
 //
 // on part du principe que purpose reste le meme par vehicule id, car on ne nous demande pas de l'afficher par victimes 
 
-void afficher_crash(AVL *tete,char n){
-    
+void afficher_crash(AVL *tete,char *n){
+    tete->ida = 0;
+    printf("%s",n);
+
 }

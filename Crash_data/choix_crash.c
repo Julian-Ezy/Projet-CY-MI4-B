@@ -3,6 +3,11 @@
 void choix_crash(AVL *tete,char *fichier){
     int verif,i = 0;
     int year, id;
+    
+    if(tete == NULL){
+        printf("Aucune donnée d'âge exploitable dans ce fichier.\n");
+        return;
+    }
 
     printf("\n\n\n\n\n\n\n\n\n\n\n\nVeuillez choisir une année entre 2005 et 2024 et ensuite un numéro d'accident pour récupérer ses statistiques :\n\n");
 

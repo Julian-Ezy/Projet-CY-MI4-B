@@ -30,7 +30,7 @@ int main(int argc, char *argv[]){
 
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         printf("\n\nLancement du programme\n\n");
-        tete1 = charger_ages(argv[2], &noage);   // lecture du csv, une seule fois
+        tete1 = charger_age(argv[2], &noage);   // lecture du csv, une seule fois
         choix_age(tete1, noage);
         do{
             printf("\nVoulez vous quitter le programme ?\n");

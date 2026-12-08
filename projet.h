@@ -56,20 +56,9 @@ void afficher_age(Age *tete,Parametre *t, int noage);
 
 // CRASH_DATA
 
-typedef struct AVL{
-    char ida; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
-    Vehicule *Ve; // liste chainée des véhicules
-    struct AVL *fg;
-    struct AVL *fd;
-    int eq; // équilibre
-}AVL;
 
-typedef struct Vehicule{
-    int idv; // numero de la voiture (id tout simplement)
-    int purpose; // raison du déplacement
-    Victime *Vi; // liste chainée des victimes
-    struct Vehicule *suivant;
-}Vehicule;
+
+
 
 typedef struct Victime{
     int n; // numero de la victime
@@ -80,5 +69,24 @@ typedef struct Victime{
     struct Victime *suivant;
 }Victime;
 
+typedef struct Vehicule{
+    int idv; // numero de la voiture (id tout simplement)
+    int purpose; // raison du déplacement
+    Victime *Vi; // liste chainée des victimes
+    struct Vehicule *suivant;
+}Vehicule;
+
+typedef struct AVL{
+    char ida; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
+    Vehicule *Ve; // liste chainée des véhicules
+    struct AVL *fg;
+    struct AVL *fd;
+    int eq; // équilibre
+}AVL;
+
+AVL *charger_crash(char *fichier);
+void choix_crash(AVL *tete,char *fichier);
+void verifchoix_crash(AVL* tete,char *fichier,int year,int id);
+void afficher_crash(AVL *tete,char *n);
 
 #endif

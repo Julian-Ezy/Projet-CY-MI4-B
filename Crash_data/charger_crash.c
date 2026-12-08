@@ -11,6 +11,9 @@
 // le faire 1 fois pour avoir les ida
 //
 AVL *charger_crash(char *fichier){
+    FILE *f = fopen(fichier, "r");
+    AVL *tete = NULL;
 
-
+    fclose(f);
+    return tete;
 }
