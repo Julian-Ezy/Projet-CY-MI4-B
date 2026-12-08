@@ -1,6 +1,6 @@
 #include "projet.h"
 
-void choix_age(const Age *tete, int noage){
+void choix_age( Age *tete, int noage){
     Parametre t;
 
     if(tete == NULL){

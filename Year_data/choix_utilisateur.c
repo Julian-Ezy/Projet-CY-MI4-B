@@ -1,6 +1,6 @@
 #include "projet.h"
 
-void choix_utilisateur(const Info tab[NB_ANNEES]){
+void choix_utilisateur(Info tab[NB_ANNEES]){
     int choix,verif,i = 0;
 
     printf("\n\n\n\n\n\n\n\n\n\n\n\nVeuillez choisir une année entre 2005 et 2024 pour récupérer ses statistiques\n");

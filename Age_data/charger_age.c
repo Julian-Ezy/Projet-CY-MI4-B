@@ -2,7 +2,7 @@
 
 // lit le csv et construit la liste chaînée des âges (un chaînon = 1 age).
 // noage = nbr de lignes ignorées car l'année de naissance n'est pas renseignée (0000 dans le csv).
-Age *charger_age(const char *fichier, int *noage){
+Age *charger_age(char *fichier, int *noage){
     FILE *f = fopen(fichier, "r");
     Age *tete = NULL;
     Age *chainon;

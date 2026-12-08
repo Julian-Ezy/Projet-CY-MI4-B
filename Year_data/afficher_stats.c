@@ -1,6 +1,6 @@
 #include "projet.h"
 
-void afficher_stats(int annee, const Info *info){
+void afficher_stats(int annee,Info *info){
     int victimes = info->n1 + info->n2 + info->n3 + info->n4;
     
     annee = annee + 2005;
