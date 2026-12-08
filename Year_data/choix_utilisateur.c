@@ -4,7 +4,7 @@ void choix_utilisateur(const Info tab[NB_ANNEES]){
     int choix,verif,i = 0;
 
     printf("\n\n\n\n\n\n\n\n\n\n\n\nVeuillez choisir une année entre 2005 et 2024 pour récupérer ses statistiques\n");
-    printf("Ou bien 0 pour quitter\n");
+    printf("Ou bien 0 pour quitter\n\n");
 
     do {
         verif = scanf("%d", &choix); 
@@ -18,14 +18,14 @@ void choix_utilisateur(const Info tab[NB_ANNEES]){
 
         
 
-            if (choix >= 0 && choix <=19) { 
+            if (choix >= 0 && choix <=19) {
                 printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
                 afficher_stats(choix,&tab[choix]);
                 return;
             } 
 
-        } 
-        else{
+        }
+        if((choix < 0 || choix >19) || (verif!=1 )){
             if (i == 0) {
             printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nChoix invalide.\n");  
             } 
@@ -35,7 +35,7 @@ void choix_utilisateur(const Info tab[NB_ANNEES]){
             if(i >= 50){
                 printf("\nWow, ce type n'a rien d'autre à faire de sa journée\n"); 
             }
-            printf("\n\n\n\n\n\n\n\n\n\n\n\nVeuillez choisir une année entre 2005 et 2024 pour récupérer ses statistiques\n");
+            printf("\n\nVeuillez choisir une année entre 2005 et 2024 pour récupérer ses statistiques\n");
             printf("Ou bien 0 pour quitter\n");
             i++; 
         }
