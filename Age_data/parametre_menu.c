@@ -29,7 +29,7 @@ Parametre parametre_menu(){
 
         do{
             printf(" Paramètre 2 : Si vous voulez selectionner les hommes tapez \"1\", les femmes tapez \"2\", tout le monde tapez \"0\"\n\n");
-            verif = scanf("%d",&t.age);
+            verif = scanf("%d",&t.n1);
             while(getchar() != '\n');
         }while((t.n1 < 0 || t.n1 > 2) || verif != 1);
 

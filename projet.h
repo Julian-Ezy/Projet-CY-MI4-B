@@ -49,9 +49,9 @@ typedef struct {
 
 Age *chercher_age(Age **tete, int age);
 void liberer_age(Age *tete);
-Age *charger_ages(const char *fichier, int *inconnus);
+Age *charger_ages(const char *fichier, int *noage);
 Parametre parametre_menu();
-void choix_age(const Age *tete, int inconnus);
-void afficher_ages(const Age *tete, const Parametre *t, int inconnus);
+void choix_age(const Age *tete, int noage);
+void afficher_ages(const Age *tete, const Parametre *t, int noage);
 
 #endif
