@@ -28,7 +28,7 @@ Parametre parametre_menu(){
         }
 
         do{
-            printf(" Paramètre 2 : Si vous voulez selectionner les hommes tapez \"1\", les femmes tapez \"2\", tout le monde tapez \"0\"\n\n");
+            printf("\n Paramètre 2 : Si vous voulez selectionner les hommes tapez \"1\", les femmes tapez \"2\", tout le monde tapez \"0\"\n\n");
             verif = scanf("%d",&t.n1);
             while(getchar() != '\n');
         }while((t.n1 < 0 || t.n1 > 2) || verif != 1);
@@ -43,7 +43,7 @@ Parametre parametre_menu(){
             t.n2 = t.n2 + 1;
         }
         do{
-            printf (" Paramètre 3 : Voulez-vous selectionner les passagers ?\n");
+            printf ("\n Paramètre 3 : Voulez-vous selectionner les passagers ?\n");
             printf("Si oui saisir \"1\" sinon \"0\"\n\n");
             verif = scanf("%d",&n);
             while(getchar() != '\n');
@@ -52,7 +52,7 @@ Parametre parametre_menu(){
             t.n2 = t.n2 + 2;
         }
         do{
-            printf (" Paramètre 3 : Voulez-vous selectionner les pietons ?\n\n");
+            printf ("\n Paramètre 3 : Voulez-vous selectionner les pietons ?\n\n");
             printf("Si oui saisir \"1\" sinon \"0\"\n");
             verif = scanf("%d",&n);
             while(getchar() != '\n');

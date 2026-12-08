@@ -20,7 +20,7 @@
     return total;
     }
 
-void afficher_ages(const Age *tete, const Parametre *t, int noage){
+void afficher_age(const Age *tete, const Parametre *t, int noage){
     const Age *a;
     static const char *nom_types[NB_TYPES]   = {"Autres", "Conducteurs", "Passagers", "Pietons"};
     static const char *nom_genres[NB_GENRES] = {"Autres", "Hommes", "Femmes"};
@@ -68,7 +68,7 @@ void afficher_ages(const Age *tete, const Parametre *t, int noage){
         return;
     }
 
-    /* 2e passage : une ligne par age */
+    // 2e passage : une ligne par age 
     printf("\n  Age  | Pourcentage\n");
     for(a = tete; a != NULL; a = a->suivant){
         nb = compter(a, t);
@@ -76,7 +76,7 @@ void afficher_ages(const Age *tete, const Parametre *t, int noage){
             continue;
         }
         pourcent = 100.0 * nb / total;
-        l = nb * LARGEUR_BARRE / max;       /* longueur de la barre */
+        l = nb * LARGEUR_BARRE / max;       // longueur de la barre 
         if(l == 0){
             l = 1;
         }
