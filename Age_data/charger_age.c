@@ -4,7 +4,7 @@
 // noage = nbr de lignes ignorées car l'année de naissance n'est pas renseignée (0000 dans le csv).
 Age *charger_age(char *fichier, int *noage){
     FILE *f = fopen(fichier, "r");
-    Age *tete = NULL;
+    Age *tete = NULL;  
     Age *chainon;
     char ligne[256];
     int annee, type, genre, naissance, age;

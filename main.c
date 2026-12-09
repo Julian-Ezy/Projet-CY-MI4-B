@@ -47,14 +47,14 @@ int main(int argc, char *argv[]){
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         printf("\n\nLancement du programme\n\n");
         tete2 = charger_crash(argv[2]);
-        choix_crash(tete2,argv[2]);
+        choix_crash(tete2);
         do{
             printf("\nVoulez vous quitter le programme ?\n");
             printf("\nTapez \"1\" si oui et \"2\" sinon : ");
             verif = scanf("%d",&n);
             while(getchar() != '\n');
             if ( n == 2  && verif == 1){
-                choix_crash(tete2,argv[2]);
+                choix_crash(tete2);
             }
         }while( (n != 1 ) || verif != 1);
         // ne pas oublier de free ici

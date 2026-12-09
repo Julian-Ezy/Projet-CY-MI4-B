@@ -1,8 +1,9 @@
 #include "projet.h"
 
-void choix_crash(AVL *tete,char *fichier){
+void choix_crash(AVL *tete){
     int verif,i = 0;
     int year, id;
+    char n[13];
     
     if(tete == NULL){
         printf("Aucune donnée d'âge exploitable dans ce fichier.\n");
@@ -52,7 +53,8 @@ void choix_crash(AVL *tete,char *fichier){
     }while( id < 1 || verif != 1); 
 
     printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-    verifchoix_crash(tete,fichier,year,id);
+    sprintf(n,"%d%08d", year, id);
+    verifchoix_crash(tete,n,year,id);
     return;
      
 }

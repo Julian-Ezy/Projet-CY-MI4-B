@@ -16,4 +16,7 @@ void afficher_crash(AVL *tete,char *n){
     tete->ida = 0;
     printf("%s",n);
 
+    // recherche dans l'AVL/ABR car déjà equilibrer, en comparant ida
+    // afficher les chainons vehicule 1 par 1,dans l'affichage d'un vehicule afficher les chainons victimes
+
 }

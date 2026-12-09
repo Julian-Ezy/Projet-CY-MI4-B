@@ -77,7 +77,7 @@ typedef struct Vehicule{
 }Vehicule;
 
 typedef struct AVL{
-    char ida; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
+    char *ida; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
     Vehicule *Ve; // liste chainée des véhicules
     struct AVL *fg;
     struct AVL *fd;
