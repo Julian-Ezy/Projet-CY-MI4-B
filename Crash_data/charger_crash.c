@@ -89,7 +89,43 @@ AVL *charger_crash(char *fichier){
 
         sprintf(n,"%d%08d", annee, id);
 
-        insertionAVL()
+        AVL insertionAVL(Arbre a, Element e, int *h)
+        {
+            if(a == NULL)
+            {
+                *h = 1;
+                return creationArbre(e);
+            }
+            if(e < element(a))              // rajouter s'il existe
+            {
+                a->fg = insertionAVL(fg(a), e, h);
+                *h = -(*h);
+            }
+            else if(e > element(a))
+            {
+                a->fd = insertionAVL(fd(a), e, h);
+            }
+            else
+            {
+                *h = 0;
+                return a;
+            }
+            if(*h != 0)
+            {
+                a->eq = a->eq) + *h;
+                a = equilibrageAVL(a);
+                if(a->eq) == 0)
+                {
+                    *h = 0;
+                }
+                else
+                {
+                    *h = 1;
+                }
+            }
+            return a;
+
+        }
 
 
     fclose(f);
