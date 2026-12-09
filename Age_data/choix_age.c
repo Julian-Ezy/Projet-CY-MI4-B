@@ -1,6 +1,6 @@
 #include "projet.h"
 
-void choix_age(const Age *tete, int noage){
+void choix_age( Age *tete, int noage){
     Parametre t;
 
     if(tete == NULL){
@@ -10,5 +10,5 @@ void choix_age(const Age *tete, int noage){
 
     t = parametre_menu();
     printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-    afficher_ages(tete, &t, noage);
+    afficher_age(tete, &t, noage);
 }

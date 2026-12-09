@@ -1,0 +1,38 @@
+année et l’ID->vehicule_id, purpose, +victimes(->type, genre, age, severity) 
+année et l’ID = AVL, vehicules = listes chainées, vehicule_id, purpose = int, victime = listes chainées, type, genre, age, severity = int 
+location ?????
+on fournit l'année et l'id, on les mets dans un pointeur pour les récup dans tout le programme
+"year+id" dans AVL->ida
+vehicule_id dans AVL->Ve->idv
+purpose dans AVL->Ve->purpose
+n°victime dans AVL->Ve->Vi->n
+type dans AVL->Ve->Vi->type
+genre dans AVL->Ve->Vi->genre
+age dans AVL->Ve->Vi->age     (year - birth year = age)
+severity dans AVL->Ve->Vi->severity
+on recup tout sauf location
+
+
+typedef struct AVL{
+    char ida; // id (annee + id accident)
+    Vehicule *Ve; // liste chainée des véhicules
+    struct AVL *fg;
+    struct AVL *fd;
+    int eq; // équilibre
+}AVL;
+
+typedef struct Vehicule{
+    int idv; // numero de la voiture (id tout simplement)
+    int purpose; // raison du déplacement
+    Victime *Vi; // liste chainée des victimes
+    struct Vehicule *suivant;
+}Vehicule;
+
+typedef struct Victime{
+    int n; // numero de la victime
+    int type; 
+    int genre; 
+    int age;
+    int severity; 
+    struct Victime *suivant;
+}Victime;
