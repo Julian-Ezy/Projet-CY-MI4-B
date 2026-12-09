@@ -17,3 +17,80 @@ AVL *charger_crash(char *fichier){
     fclose(f);
     return tete;
 }
+
+int minimum(int a, int b){
+    if(a<b){
+        return a;
+    }
+    return b;
+
+}
+
+int maximum(int a, int b){
+    if(a>b){
+        return a;
+
+    }
+    return b;
+
+}
+
+AVL *rotationGauche(AVL *a){
+	AVL *pivot = a->fd;
+    int eq_a=a->eq;
+    int eq_p= pivot->eq;
+
+
+	a->fd=pivot->fg;
+	pivot->fg=a;
+    a->eq = eq_a - maximum(eq_p,0) - 1;
+    pivot->eq = minimum(eq_a - 2, minimum(eq_a + eq_p -2, eq_p - 1));
+	return pivot;
+} 
+
+
+
+AVL *rotationDroite(AVL *a){
+	AVL *pivot = a->fg;
+    int eq_a=a->eq;
+    int eq_p= pivot->eq;
+
+
+	a->fg=pivot->fd;
+	pivot->fd=a;
+    a->eq = eq_a - minimum(eq_p,0) + 1;
+    pivot->eq = maximum(eq_a + 2, maximum(eq_a + eq_p + 2, eq_p + 1));
+	return pivot;
+} 
+
+AVL *doubleRotationDroite(AVL *a){
+	a->fg=rotationGauche(a->fg);
+	a=rotationDroite(a);
+	return a;
+}	
+
+AVL *doubleRotationGauche(AVL *a){	
+	a->fd=rotationDroite(a->fd);
+	a=rotationGauche(a);
+	return a;
+}
+
+AVL *equilibrage(AVL *a){
+	if(a->eq ==2){
+		if(a->fd->eq==-1){
+			return doubleRotationGauche(a);
+		}
+		else{
+			return rotationGauche(a);
+		}
+	}
+	else if(a->eq ==-2){
+		if(a->fg->eq==1){
+			return doubleRotationDroite(a);
+		}
+		return rotationDroite(a);
+	}
+}						
+
+
+
