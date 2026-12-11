@@ -2,7 +2,7 @@
 
 #define LARGEUR_BARRE 40      // longueur max d'une barre 
 
-    int compter(const Age *a, const Parametre *t){
+    int compter(Age *a,Parametre *t){
     int total = 0;
     int type_ok, genre_ok;
 
@@ -20,10 +20,10 @@
     return total;
     }
 
-void afficher_age(const Age *tete, const Parametre *t, int noage){
-    const Age *a;
-    static const char *nom_types[NB_TYPES]   = {"Autres", "Conducteurs", "Passagers", "Pietons"};
-    static const char *nom_genres[NB_GENRES] = {"Autres", "Hommes", "Femmes"};
+void afficher_age(Age *tete,Parametre *t,int noage){
+    Age *a;
+    char *nom_types[NB_TYPES]   = {"Autres", "Conducteurs", "Passagers", "Pietons"};
+    char *nom_genres[NB_GENRES] = {"Autres", "Hommes", "Femmes"};
     int total = 0;      // population filtrée, tous ages : base des pourcentages 
     int dans = 0;       // personnes de l'age choisi (ou de tous les ages) 
     int max = 0;        // plus grand effectif d'une ligne (échelle des barres) 

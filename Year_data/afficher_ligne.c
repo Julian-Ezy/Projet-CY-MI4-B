@@ -1,6 +1,6 @@
 #include "projet.h"
 
-void afficher_ligne(const char *nom, int valeur, int total){
+void afficher_ligne(char *nom, int valeur, int total){
     double pourcent = 0;
 
     if(total > 0){

@@ -4,18 +4,18 @@
 // s'il n'existe pas, on le crée à la bonne place. 
 // on passe l'adresse de la tête (Age **) car la tête peut changer
 Age *chercher_age(Age **tete, int age){
-    Age *courant = *tete;
+    Age *p = *tete;
     Age *precedent = NULL;
 
     // on avance tant que les âges sont plus <
-    while(courant != NULL && courant->age < age){
-        precedent = courant;
-        courant = courant->suivant;
+    while(p != NULL && p->age < age){
+        precedent = p;
+        p = p->suivant;
     }
 
     // si trouvé : on renvoie le chaînon 
-    if(courant != NULL && courant->age == age){
-        return courant;
+    if(p != NULL && p->age == age){
+        return p;
     }
 
     // pas trouvé : on crée un chaînon 
@@ -35,7 +35,7 @@ Age *chercher_age(Age **tete, int age){
         }
     }
     nouveau->age = age;
-    nouveau->suivant = courant;
+    nouveau->suivant = p;
 
     // si jamais il n'y a pas de precedent on le met en premier
     if(precedent == NULL){

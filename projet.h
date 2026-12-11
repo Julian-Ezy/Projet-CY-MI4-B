@@ -19,10 +19,10 @@ typedef struct {
     int n4;     // blessés légers 
 } Info;
 
-void charger_stats(const char *fichier, Info tab[NB_ANNEES]);
-void choix_utilisateur(const Info tab[NB_ANNEES]);
-void afficher_stats(int annee, const Info *info);
-void afficher_ligne(const char *nom, int valeur, int total);
+void charger_stats(char *fichier, Info tab[NB_ANNEES]);
+void choix_utilisateur(Info tab[NB_ANNEES]);
+void afficher_stats(int annee,Info *info);
+void afficher_ligne(char *nom, int valeur, int total);
 
 // AGE_DATA 
 
@@ -49,9 +49,60 @@ typedef struct {
 
 Age *chercher_age(Age **tete, int age);
 void liberer_age(Age *tete);
-Age *charger_age(const char *fichier, int *noage);
+Age *charger_age(char *fichier, int *noage);
 Parametre parametre_menu();
-void choix_age(const Age *tete, int noage);
-void afficher_age(const Age *tete, const Parametre *t, int noage);
+void choix_age(Age *tete, int noage);
+void afficher_age(Age *tete,Parametre *t, int noage);
+
+// CRASH_DATA
+
+
+
+
+
+typedef struct Victime{
+    int n; // numero de la victime
+    int type; 
+    int genre; 
+    int age;
+    int severity; 
+    struct Victime *suivant;
+}Victime;
+
+typedef struct Vehicule{
+    int idv; // numero de la voiture (id tout simplement)
+    int purpose; // raison du déplacement
+    Victime *Vi; // liste chainée des victimes
+    struct Vehicule *suivant;
+}Vehicule;
+
+typedef struct AVL{
+    char ida[13]; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
+    Vehicule *Ve; // liste chainée des véhicules
+    struct AVL *fg;
+    struct AVL *fd;
+    int eq; // équilibre
+}AVL;
+
+AVL *charger_crash(char *fichier);
+void choix_crash(AVL *tete);
+void verifchoix_crash(AVL* tete,char *ida,int year, int id);
+void afficher_crash(AVL *tete,char *ida,int id);
+int rechercherChar(AVL *tete, char *userida);
+AVL *rechercherNoeudChar(AVL *tete, char *userida);
+AVL *creationArbre(char *id);
+AVL *insertionAVL(AVL *a, char *id, int *h);
+int minimum(int a, int b);
+int maximum(int a, int b);
+AVL *rotationGauche(AVL *a);
+AVL *rotationDroite(AVL *a);
+AVL *doubleRotationGauche(AVL *a);
+AVL *doubleRotationDroite(AVL *a);
+AVL *equilibrage(AVL *a);
+Vehicule *chercher_vehicule(Vehicule **tete, int idv, int purpose);
+Victime *chercher_victime(Victime **tete, int type,int genre,int age, int severity);
+void liberer_victimes(Victime *tete);
+void liberer_vehicules(Vehicule *tete);
+void liberer_AVL(AVL *tete);
 
 #endif

@@ -2,7 +2,7 @@
 
 #define MAX_ID 1000000   // plus grand collision_id accepté (+1) 
 
-void charger_stats(const char *fichier, Info tab[NB_ANNEES]){
+void charger_stats(char *fichier, Info tab[NB_ANNEES]){
     FILE *f = fopen(fichier, "r");
     char ligne[256];
     int annee, id, severity;
