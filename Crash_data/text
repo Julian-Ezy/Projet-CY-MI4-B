@@ -1,4 +1,4 @@
-année et l’ID->vehicule_id, purpose, +victimes(->type, genre, age, severity) 
+année et l’ID->vehicule_id, purpose, +victimes(->type, genre, age, severity)
 année et l’ID = AVL, vehicules = listes chainées, vehicule_id, purpose = int, victime = listes chainées, type, genre, age, severity = int 
 location ?????
 on fournit l'année et l'id, on les mets dans un pointeur pour les récup dans tout le programme

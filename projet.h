@@ -77,7 +77,7 @@ typedef struct Vehicule{
 }Vehicule;
 
 typedef struct AVL{
-    char *ida; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
+    char ida[13]; // id (annee + id accident) (mis en char parce que trop long pour un int et en plus quand on le récupère c'est déjà un char)
     Vehicule *Ve; // liste chainée des véhicules
     struct AVL *fg;
     struct AVL *fd;
@@ -85,8 +85,21 @@ typedef struct AVL{
 }AVL;
 
 AVL *charger_crash(char *fichier);
-void choix_crash(AVL *tete,char *fichier);
-void verifchoix_crash(AVL* tete,char *fichier,int year,int id);
+void choix_crash(AVL *tete);
+void verifchoix_crash(AVL* tete,char *ida,int year, int id);
 void afficher_crash(AVL *tete,char *n);
+int rechercherChar(AVL *tete, char *userida);
+AVL *rechercherNoeudChar(AVL *tete, char *userida);
+AVL *creationArbre(char *id);
+AVL *insertionAVL(AVL *a, char *id, int *h);
+int minimum(int a, int b);
+int maximum(int a, int b);
+AVL *rotationGauche(AVL *a);
+AVL *rotationDroite(AVL *a);
+AVL *doubleRotationGauche(AVL *a);
+AVL *doubleRotationDroite(AVL *a);
+AVL *equilibrage(AVL *a);
+Vehicule *chercher_vehicule(Vehicule **tete, int idv, int purpose);
+Victime *chercher_victime(Victime **tete, int type,int genre,int age, int severity);
 
 #endif
