@@ -99,8 +99,13 @@ AVL *doubleRotationGauche(AVL *a){
 }
 
 AVL *equilibrage(AVL *a){
-
+    if (a == NULL){
+        return NULL;
+    }
     if (a->eq == 2){
+         if (a->fd == NULL){
+            return a;
+        }
         if (a->fd->eq == -1){
             return doubleRotationGauche(a);
         }
@@ -110,6 +115,9 @@ AVL *equilibrage(AVL *a){
     }
 
     else if (a->eq == -2){
+        if (a->fg == NULL){
+            return a;
+        }
         if (a->fg->eq == 1){
             return doubleRotationDroite(a);
         }

@@ -62,21 +62,20 @@ AVL *charger_crash(char *fichier){
         if(naissance < 0 || age < 0 || age > 150){ // defois la naissance est 0000 car on sait pas
             age = -1;
         }
-        if( purpose < 0 || purpose > 5){ // 0 = non renseigné, 1 = travail, 2 = école, 3 = courses, 4 = deplacement pro, 5 = loisir 
-            // 6+ = autre mais changé en -1
-            purpose = -1;
+        if( purpose < 1 || purpose > 5){ // 0 = non renseigné, 1 = travail, 2 = école, 3 = courses, 4 = deplacement pro, 5 = loisir 
+            purpose = 0;
         }
 
         sprintf(n,"%d%08d", annee, id);
-		
         tete = insertionAVL(tete, n, &h);
         accident = rechercherNoeudChar(tete, n);
+        if (accident == NULL) {
+            printf("ERREUR : accident NULL, id = %s\n", n);
+            exit(1);
+        } 
         vehicule = chercher_vehicule(&accident->Ve, idv, purpose);
         chercher_victime(&vehicule->Vi, type, genre, age, severity);
-
     }
-
     fclose(f);
-    
     return tete;
 }

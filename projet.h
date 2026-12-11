@@ -87,7 +87,7 @@ typedef struct AVL{
 AVL *charger_crash(char *fichier);
 void choix_crash(AVL *tete);
 void verifchoix_crash(AVL* tete,char *ida,int year, int id);
-void afficher_crash(AVL *tete,char *n);
+void afficher_crash(AVL *tete,char *ida,int id);
 int rechercherChar(AVL *tete, char *userida);
 AVL *rechercherNoeudChar(AVL *tete, char *userida);
 AVL *creationArbre(char *id);
@@ -101,5 +101,8 @@ AVL *doubleRotationDroite(AVL *a);
 AVL *equilibrage(AVL *a);
 Vehicule *chercher_vehicule(Vehicule **tete, int idv, int purpose);
 Victime *chercher_victime(Victime **tete, int type,int genre,int age, int severity);
+void liberer_victimes(Victime *tete);
+void liberer_vehicules(Vehicule *tete);
+void liberer_AVL(AVL *tete);
 
 #endif

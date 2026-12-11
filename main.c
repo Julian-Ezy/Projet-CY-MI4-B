@@ -57,7 +57,8 @@ int main(int argc, char *argv[]){
                 choix_crash(tete2);
             }
         }while( (n != 1 ) || verif != 1);
-        // ne pas oublier de free ici
+        liberer_AVL(tete2);
+        
     }
     else{
         fprintf(stderr, "Erreur : mode '%s' inconnu (YEAR_DATA, AGE_DATA ou CRASH_DATA).\n", argv[1]);

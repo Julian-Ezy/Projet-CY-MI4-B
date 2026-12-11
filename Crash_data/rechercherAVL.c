@@ -7,7 +7,7 @@ int rechercherChar(AVL *tete, char *userida){
     if (!strcmp(tete->ida,userida)){
         return 1;
     }
-    if(strcmp(tete->ida,userida)<0){
+    if(strcmp(tete->ida,userida)>0){
         return rechercherChar(tete->fg,userida);
     }
     else{
@@ -22,7 +22,7 @@ AVL *rechercherNoeudChar(AVL *tete, char *userida){
     if (!strcmp(tete->ida,userida)){
         return tete;
     }
-    if(strcmp(tete->ida,userida)<0){
+    if(strcmp(tete->ida,userida)>0){
         return rechercherNoeudChar(tete->fg,userida);
     }
     else{
