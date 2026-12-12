@@ -1,6 +1,32 @@
 # S1-Projet-Info-PreIng2
+utiliser la commande make dans le terminal pour crée l'exécutable crashTech.
+make clean   pour supprimer l'exécutable
+make re     pour nettoyer puis recompile
+      Exécution :
 
-fait un truc qui récupère une valeur et qui s'arrette au ";" dans un fichier, tu récup la valeur de l'année - 2005, ensuite il faut que tu fasses la suite dans un if qui se fait que si la valeur de l'année de la ligne - 2005 = i, ensuite quand tu rentres dans le if, il faut que t'ailles récuperer les 5 informations ( pour le faire tu te repères avec les ; quand tu recups une valeur) tu les mets dans tab.ntot ou n1 à 4, 1 par un en additionnant, ex : tab[i].ntot = tab[i.ntot] + n (avec n ta variable qui garde temporairement une des 5 valeurs de la lignes). Le tout dans une boucle do while qui s'arrete quand le fichier est vide. 
-+ il faut que tu fasses la récup des 5 info dans une boucle qui se repète pour faire toute les lignes
+Le programme demande deux arguments : le mode, puis le fichier de données.
+./crashTech YEAR_DATA  cy_crash_tech_big_shuffled.csv
+./crashTech AGE_DATA   cy_crash_tech_big_shuffled.csv
+./crashTech CRASH_DATA cy_crash_tech_big_shuffled.csv
+Si les arguments sont faux, le fichier est introuvable ou mal formé, le programme s'arrête avec un message d'erreur explicite.
 
-dans le fichier on recup que l'année et le severity + recup collision id et avec n = 0 puis n++ pour chaque collision id différent (réfléchir à comment ne pas compter 2 fois le meme accident car un meme accident peux etre au début et à la fin)
+YEAR_DATA
+
+Tapez une année entre 2005 et 2024 (ou 0 pour quitter).
+Le programme affiche le nombre d'accidents de l'année et le nombre de victimes par gravité : indemnes, tués, blessés graves, blessés légers (avec les pourcentages).
+
+AGE_DATA
+
+Le programme pose des paramètres (en tapant le nombre indiqué), puis demande une confirmation :
+
+Paramètre 1 : 1 pour un âge précis (puis tapez l'âge, entre 0 et 123), 2 pour tous les âges.
+Paramètre 2 (genre) : 0 tout le monde, 1 hommes, 2 femmes.
+Paramètre 3 (types de personnes) : trois questions (conducteurs, passagers, piétons), répondre 1 pour oui et 0 pour non. 
+Confirmation : 1 si les paramètres conviennent, 0 pour tout recommencer.
+
+CRASH_DATA
+
+Le chargement du fichier prend quelques secondes (environ 7 s pour le fichier complet).
+Tapez l'année (2005 à 2024), puis le numéro de l'accident (collision_id, par exemple 1).
+Le programme affiche tous les véhicules de l'accident avec leur type de trajet, et pour chacun ses victimes (type, genre, âge, gravité).
+Si aucun accident ne correspond, le programme l'indique.
