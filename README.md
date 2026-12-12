@@ -28,6 +28,13 @@ Paramètre 3 (types de personnes) : trois questions (conducteurs, passagers, pi�
 
 Confirmation : 1 si les paramètres conviennent, 0 pour tout recommencer.
 
+Le programme affiche une ligne par âge, avec le nombre de victime, leur paramètre (pourcentage) et la pyramide des âges. 
+EX :
+  Age  | Pourcentage
+    0  |   0.13 % ||
+    1  |   0.21 % ||||
+    2  |   0.50 % |||||||||
+
 CRASH_DATA
 
 La creation de l'AVL prend quelques secondes (environ 7 s).
