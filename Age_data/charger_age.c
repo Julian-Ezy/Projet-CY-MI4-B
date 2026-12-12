@@ -42,7 +42,7 @@ Age *charger_age(char *fichier, int *noage){
 
         // année de naissance non renseignée
         if(naissance == 0){
-            (*noage)++;
+            (*noage)++; 
             continue;
         }
 
@@ -60,7 +60,7 @@ Age *charger_age(char *fichier, int *noage){
             genre = 0;
         }
 
-        chainon = chercher_age(&tete, age);   // le chaînon de cet âge
+        chainon = chercher_age(&tete, age);   // on récupère le chaînon de cet âge dans la liste
         chainon->nb[type][genre]++;           // +1 dans ce chainon pour ce "type" et "genre"
     }
 

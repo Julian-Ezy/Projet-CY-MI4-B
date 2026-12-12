@@ -1,12 +1,12 @@
 #include "projet.h"
 
-// Libère tous les chaînons de la liste 
-void liberer_age(Age *tete){
-    Age *suivant;
 
-    while(tete != NULL){
-        suivant = tete->suivant;    // on free 1 par 1 
+void liberer_age(Age *tete){
+    Age *p;
+
+    while(tete != NULL){ // plutot clair on free en parcourant la liste jusqu'à qu'elle soit nul
+        p = tete->suivant;    
         free(tete);
-        tete = suivant;
+        tete = p;
     }
 }

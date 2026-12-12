@@ -12,7 +12,7 @@
 // YEAR_DATA 
 
 typedef struct {
-    int ntot;   // nombre d'accidents 
+    int ntot;   // nombre d'accidents total
     int n1;     // indemnes 
     int n2;     // tués 
     int n3;     // blessés graves 
@@ -26,14 +26,14 @@ void afficher_ligne(char *nom, int valeur, int total);
 
 // AGE_DATA 
 
-#define NB_TYPES  4      // 0 = autre, 1 = conducteur, 2 = passager, 3 = piéton 
+#define NB_TYPES  4      // 0 = autre, 1 = conducteur, 2 = passager, 3 = piéton // on garde le 0 
 #define NB_GENRES 3      // 0 = non renseigné, 1 = masculin, 2 = féminin   
 #define AGE_MAX 123
 
-// Un chaînon = un age.nb[type][genre] = nombre de personnes de cet age (les indices sont directement les valeurs user_type et gender du csv)
+
 typedef struct Age {
-    int age;
-    int nb[NB_TYPES][NB_GENRES];
+    int age; // l'age du chainon
+    int nb[NB_TYPES][NB_GENRES]; // taleau avec chaque combinaisons
     struct Age *suivant;
 }Age;
 
@@ -81,7 +81,7 @@ typedef struct AVL{
     Vehicule *Ve; // liste chainée des véhicules
     struct AVL *fg;
     struct AVL *fd;
-    int eq; // équilibre
+    int eq; 
 }AVL;
 
 AVL *charger_crash(char *fichier);

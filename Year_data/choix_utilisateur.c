@@ -25,11 +25,11 @@ void choix_utilisateur(Info tab[NB_ANNEES]){
             } 
 
         }
-        if((choix < 0 || choix >19) || (verif!=1 )){
-            if (i == 0) {
+        if((choix <0 || choix >19) || (verif!=1 )){
+            if (i == 0){
             printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nChoix invalide.\n");  
             } 
-            else {
+            else{
             printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nChoix invalide +%d.\n", i); 
             }
             if(i >= 50){

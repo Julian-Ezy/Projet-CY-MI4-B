@@ -1,10 +1,13 @@
-# S1-Projet-Info-PreIng2
-utiliser la commande make dans le terminal pour crée l'exécutable crashTech.
-make clean   pour supprimer l'exécutable
-make re     pour nettoyer puis recompile
-      Exécution :
+# S1-Projet-Info-PreIng2 Mi-4B
 
-Le programme demande deux arguments : le mode, puis le fichier de données.
+Utiliser la commande make dans le terminal pour compiler et crée l'exécutable crashTech.
+make clean  pour supprimer l'exécutable
+make re     pour nettoyer puis recompile
+
+Exécution :
+
+Le programme demande trois arguments : l'exécutable, le mode, puis le fichier de données.
+EX :
 ./crashTech YEAR_DATA  cy_crash_tech_big_shuffled.csv
 ./crashTech AGE_DATA   cy_crash_tech_big_shuffled.csv
 ./crashTech CRASH_DATA cy_crash_tech_big_shuffled.csv
@@ -19,14 +22,15 @@ AGE_DATA
 
 Le programme pose des paramètres (en tapant le nombre indiqué), puis demande une confirmation :
 
-Paramètre 1 : 1 pour un âge précis (puis tapez l'âge, entre 0 et 123), 2 pour tous les âges.
+Paramètre 1 (âge): 1 pour un âge précis (puis tapez l'âge, entre 0 et 123), 2 pour tous les âges.
 Paramètre 2 (genre) : 0 tout le monde, 1 hommes, 2 femmes.
 Paramètre 3 (types de personnes) : trois questions (conducteurs, passagers, piétons), répondre 1 pour oui et 0 pour non. 
+
 Confirmation : 1 si les paramètres conviennent, 0 pour tout recommencer.
 
 CRASH_DATA
 
-Le chargement du fichier prend quelques secondes (environ 7 s pour le fichier complet).
+La creation de l'AVL prend quelques secondes (environ 7 s).
 Tapez l'année (2005 à 2024), puis le numéro de l'accident (collision_id, par exemple 1).
 Le programme affiche tous les véhicules de l'accident avec leur type de trajet, et pour chacun ses victimes (type, genre, âge, gravité).
 Si aucun accident ne correspond, le programme l'indique.

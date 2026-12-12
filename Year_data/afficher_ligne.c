@@ -6,5 +6,5 @@ void afficher_ligne(char *nom, int valeur, int total){
     if(total > 0){
         pourcent = 100.0 * valeur / total;
     }
-    printf("  %-16s : %8d  (%5.2f %%)\n", nom, valeur, pourcent);
+    printf(" %s  :  %d  %.2f %%\n", nom, valeur, pourcent);
 }

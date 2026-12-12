@@ -56,7 +56,7 @@ void charger_stats(char *fichier, Info tab[NB_ANNEES]){
             exit(1);
         }
         int j = annee - ANNEE_MIN;
-        if (id > tab[j].ntot) {
+        if (id > tab[j].ntot){
             tab[j].ntot = id;
         }
 
