@@ -15,7 +15,7 @@ void charger_stats(char *fichier, Info tab[NB_ANNEES]){
     }
 
     // tous les compteurs à 0 
-    for(int i=0;i<19;i++){
+    for(int i=0;i<=19;i++){
         tab[i].ntot=0;
         tab[i].n1=0;
         tab[i].n2=0;

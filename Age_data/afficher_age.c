@@ -101,17 +101,17 @@ void afficher_age(Age *tete,Parametre *t,int noage){
         }
         pourcent = 100.0 * nb / total;      // le nb mis en pourcentage par rapport au nombre total de personne séléctionner
         l = nb * 50 / max;       // le nb mis en pourcentage (qui sera le nmbr max de caractères pour le diagramme) par rapport au max de personne sur un age (pour faire le diagramme)
-        if(l == 0){
+        if(l == 0){ // si nb nul on affiche 1 |
             l = 1;
         }
         printf("  %3d   %6d %2.2f %% ", a->age,nb, pourcent); // %3 et %6 servent à aligner les prints correctement, car il y a une sorte de diagramme qui doit etre aligné pour etre correct
         for(k = 0; k < l; k++){
-            putchar('|');
+            printf("|");
         }
         printf("\n");
     }
 
-    printf("\n  Population filtrée (tous ages) : %d personnes (100 %%).\n", total);
-    printf("  Dans l'affichage ci-dessus : %d personnes (%.2f %%).\n", nbrage, 100.0 * nbrage / total);
-    printf("  %d personnes ignorées : année de naissance non renseignée.\n", noage);
+    printf("\n Population filtrée (tous ages) : %d personnes (100 %%).\n", total);
+    printf(" Dans l'affichage ci-dessus : %d personnes (%.2f %%).\n", nbrage, 100.0 * nbrage / total); //.2 pour 2 chiffres après la virgule
+    printf(" %d personnes ignorées : année de naissance non renseignée.\n", noage);
 }
